@@ -1,0 +1,33 @@
+# 构建输出目录
+build/
+target/
+out/
+dist/
+
+# 大文件（pkg、jar、war等）
+*.pkg
+*.war
+*.ear
+*.nar
+
+# IDE 配置文件
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 日志文件
+*.log
+
+# 临时文件
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
