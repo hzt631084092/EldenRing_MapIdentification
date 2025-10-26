@@ -1,0 +1,126 @@
+# 仅保留地图识别相关参数
+
+# 判断完整地图时霍夫圆检测阈值列表（对应 Canny 高阈值，多档重试）
+full_map_hough_circle_thres: [300, 250, 200]
+
+# 判断当前地图是否是完整地图的误差阈值（几何容差，像素级）
+full_map_error_threshold: 20
+
+# 判断特殊地形的误差阈值（地形错位/扭曲容差，像素级）
+earth_shifting_error_threshold: 50
+
+# 最大占用内存（MB），超过将延迟/降级处理以避免卡顿
+max_memory_mb: 2048
+
+# 锚点匹配多档阈值（从高到低尝试），数值为模板相关系数分数
+anchor_thresholds: [0.78, 0.75]
+
+# 锚点得分权重（加大权重，更接近原版“几何一致性”导向）
+anchor_weights:
+  start: 3
+  day1: 3
+  day2: 3
+
+# 构造体家族搜索范围：'used' 仅搜索在 map_patterns.csv 出现的家族；'all' 搜索全部
+construct_search: 'used'
+
+# 圆心相对容差（相对图像宽高的比例），用于适配非常规截图布局
+center_rel_tolerance_ratio: 0.1
+radius_rel_tolerance_ratio: 0.03
+hough_radius_search_ratio: 0.05
+
+# 地图面板矩形 ROI（相对整图的比例）：x, y, w, h
+map_panel_roi: [0.50, 0.133, 0.48, 0.90]
+
+# 保存裁剪后的地图图像
+save_cropped_map: true
+cropped_map_dir: 'outputs/crops'
+save_frame_bbox: true
+frame_bbox_dir: 'outputs/frames'
+
+# 地图方框检测参数（来自 example.py）
+map_frame_detect:
+  canny_low: 80
+  canny_high: 200
+  hough_thresh: 160
+  max_line_gap: 12
+  angle_tol_deg: 1
+  minlen_frac: 0.1
+  band_top: 0.10
+  band_bot: 0.90
+  band_lft: 0.05
+  band_rgt: 0.95
+  peak_ratio: 0.50
+  peak_min: 18
+  peak_max: 60
+  sample_n: 21
+  col_row_half: 40
+  cluster_bin: 16
+  aspect_min: 0.92
+  aspect_max: 1.08
+  enable_clahe: true
+  clahe_clip: 1.2
+  clahe_tile: 8
+  do_snap: true
+  snap_inset: 60
+  snap_h_up: 20
+  snap_h_dn: 100
+  snap_v_lf: 80
+  snap_v_rt: 80
+  min_width_frac: 0.50
+  min_height_frac: 0.50
+  save_frame_debug: true
+  frame_debug_dir: 'outputs/frame_debug'
+  # 颜色+梯度吸附到白色细框（阶段B）
+  do_color_snap: true
+  color_inset: 100
+  color_corner_trim: 50
+  color_max_shift: 20
+  min_color_gain: 0.05
+
+# === 特殊地形判别（plan2） ===
+# HSV直方图通道bins（H,S）
+special_hist_bins: [50, 60]
+# 判别安全边界（Bhattacharyya距离差值要求，越大越保守）
+special_hist_margin: 0.02
+# 方形crops输出目录（标准化+10%裁后，用于后续对比）
+special_square_output_dir: 'outputs/crops_square'
+# 模板特征缓存目录（已处理模板的直方图等特征）
+special_template_cache_dir: 'data/maps/cache'
+# 是否保存方形crops文件
+special_save_square_crop: true
+
+# === 夜王识别（Nightking Recognition）===
+# 模板与缓存（固定目录：data/icons/nightking 及其 cache 子目录）。
+# 注意：以下参数仅用于“夜王识别”功能。
+nightking_roi_ratio: [0.0, 0.8, 0.2, 0.2]  # ROI 左下角 20% 区域（x, y, w, h，相对比例）
+nightking_sift:
+  nfeatures: 0
+  nOctaveLayers: 3
+  contrastThreshold: 0.02
+  edgeThreshold: 10
+  sigma: 1.6
+nightking_match:
+  knn_ratio: 0.80
+  use_mutual: false
+  use_ransac: true
+  ransac_reproj_thresh: 3.0
+nightking_thresholds:
+  accept: 0.05
+  margin: 0.02
+nightking_save_vis: true
+nightking_vis_dir: 'outputs/nightking_vis'
+nightking_score_weights:
+  alpha: 1.0   # inlier_ratio 权重
+  beta: 0.5    # inlier_norm 权重（对称归一化的内点数）
+nightking_tiebreak:
+  prefer_unknown: true     # 近似平手时偏向 Unknown
+  unknown_inlier_min: 12   # Unknown 的内点数下限
+  epsilon: 0.03            # 与 Top1 分差小于该值视为近似平手
+
+# === plan2 可视化输出目录 ===
+plan2_vis_dir: 'outputs/plan2_vis'
+
+# === 排名/打分（Ranking） ===
+# 图标相对坐标匹配的容差（与 CSV 中 u/v 对比的阈值）
+rank_icon_coord_tolerance: 0.015

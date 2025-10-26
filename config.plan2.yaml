@@ -1,0 +1,189 @@
+icons:
+  fortress:
+    basic:
+      blur: 3
+      scales: { start: 0.30, stop: 0.5, step: 0.02 }
+      thr: 0.40
+      force_edge: true          # Fortress: 两路均 Edge-NCC
+      use_left_when_same: true  # 备用
+    edge:
+      blur_sigma: 0
+      scales: { start: 0.3, stop: 0.50, step: 0.02 }
+      thr: 0.3
+    subtemplates:
+      left_frac: 0.65
+      top_frac: 0.60
+      mode: cross   # Left×Top 不同区域
+    fusion:
+      topleft_tol_px: 10
+      iou_min: 0.15
+      size_ratio_min: 0.20
+      size_ratio_max: 1.50
+    nms:
+      iou: 0.35
+      per_scale_topk: 30
+      single_channel_topk: 10
+      final_topk: 8
+
+  ruin:
+    basic:
+      blur: 3
+      scales: { start: 0.3, stop: 0.5, step: 0.02 }
+      thr: 0.5
+      use_left_when_same: true   # 同一区域使用 Left60% 子模板
+    edge:
+      blur_sigma: 0.00
+      scales: { start: 0.3, stop: 0.5, step: 0.02 }
+      thr: 0.4
+      use_left_when_same: true
+    subtemplates:
+      left_frac: 0.60
+      top_frac: 1.00
+      mode: same   # 同一区域（左侧）
+    fusion:
+      center_tol_px: 12
+      iou_min: 0.15
+      size_ratio_min: 0.20
+      size_ratio_max: 1.50
+    nms:
+      iou: 0.35
+      per_scale_topk: 30
+      single_channel_topk: 10
+      final_topk: 8
+
+  flask:
+    basic:
+      blur: 5
+      scales: { start: 0.3, stop: 0.5, step: 0.02 }
+      thr: 0.40
+    edge:
+      blur_sigma: 0.8
+      scales: { start: 0.3, stop: 0.5, step: 0.02 }
+      thr: 0.25
+    subtemplates:
+      left_frac: 1.00
+      top_frac: 1.00
+      mode: same
+    chroma:
+      weights: { a: 0.40, b: 0.60 }
+      init:
+        scales: { start: 0.3, stop: 0.50, step: 0.02 }
+        thr: 0.5
+      verify:
+        roi_expand_px: 1
+        thr: 0.19
+    fusion:
+      center_tol_px: 10
+      iou_min: 0.2
+      size_ratio_min: 0.20
+      size_ratio_max: 1.50
+    nms:
+      iou: 0.15
+      per_scale_topk: 20
+      single_channel_topk: 10
+      final_topk: 8
+
+  camp:
+    edge:
+      blur_sigma: 0.00
+      scales: { start: 0.3, stop: 0.5, step: 0.02 }
+      thr: 0.31
+    subtemplates:
+      left_frac: 0.6
+      top_frac: 0.6
+      mode: cross
+    fusion:
+      center_tol_px: 16
+      topleft_tol_px: 16
+      iou_min: 0.1
+      size_ratio_min: 0.20
+      size_ratio_max: 2.50
+    nms:
+      iou: 0.15
+      per_scale_topk: 20
+      single_channel_topk: 10
+      final_topk: 8
+
+  mage_tower:
+    basic:
+      blur: 3
+      scales: { start: 0.30, stop: 0.50, step: 0.02 }
+      thr: 0.48
+    edge:
+      blur_sigma: 0.60
+      scales: { start: 0.30, stop: 0.50, step: 0.02 }
+      thr: 0.25
+    subtemplates:
+      left_frac: 1.00
+      top_frac: 1.00
+      mode: same
+    fusion:
+      center_tol_px: 12
+      iou_min: 0.2
+      size_ratio_min: 0.20
+      size_ratio_max: 1.60
+    nms:
+      iou: 0.3
+      per_scale_topk: 30
+      single_channel_topk: 8
+      final_topk: 6
+
+  cathedral:
+    basic:
+      blur: 3
+      scales: { start: 0.2, stop: 0.4, step: 0.02 }
+      thr: 0.4
+      force_edge: true          # Cathedral: 两路均 Edge-NCC
+    edge:
+      blur_sigma: 0.00
+      scales: { start: 0.20, stop: 0.40, step: 0.02 }
+      thr: 0.45        # 默认阈值（若未提供 A/B 则使用该值）
+      thr_A: 0.4      # A 通道（左 70%）Edge-NCC 阈值
+      thr_B: 0.5      # B 通道（上 60%）Edge-NCC 阈值
+    subtemplates:
+      left_frac: 0.65
+      top_frac: 0.65
+      mode: cross
+    fusion:
+      topleft_tol_px: 20
+      iou_min: 0.1
+      size_ratio_min: 0.20
+      size_ratio_max: 2.50
+    nms:
+      iou: 0.2
+      per_scale_topk: 30
+      single_channel_topk: 8
+      final_topk: 8
+
+colors:
+  fortress: [255, 0, 0]
+  ruin: [255, 255, 0]
+  camp: [0, 255, 255]
+  cathedral: [255, 0, 255]
+  mage_tower: [0, 255, 0]
+  flask: [0, 128, 255]
+
+mask:
+  Default:
+    thr_factor: 0.7
+    expand_px: 26
+  Mountaintop:
+    thr_factor: 0.8
+    expand_px: 22
+  Crater:
+    thr_factor: 0.8
+    expand_px: 22
+  Rotted Woods:
+    thr_factor: 0.8
+    expand_px: 22
+  Noklateo:
+    thr_factor: 0.8
+    expand_px: 22
+
+post_filter:
+  overlap_min_by_mask: 0.6
+
+
+# 单通道去重已移除（统一使用：per_scale_topk → 通道内全局NMS → single_channel_topk）
+
+
